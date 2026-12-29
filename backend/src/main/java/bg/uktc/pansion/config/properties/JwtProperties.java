@@ -1,11 +1,16 @@
 package bg.uktc.pansion.config.properties;
 
+import org.slf4j.LoggerFactory;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+
+import java.security.SecureRandom;
+import java.util.HexFormat;
 
 /**
  * JSON Web Token signing configuration.
  *
- * @param secret                 HMAC signing secret (must be at least 32 bytes for HS256)
+ * @param secret                 HMAC signing secret (must be at least 32 bytes for HS256);
+ *                               random for each start when not set
  * @param issuer                 the {@code iss} claim value
  * @param accessTokenSeconds     lifetime of access tokens in seconds
  * @param refreshTokenSeconds    lifetime of refresh tokens in seconds
@@ -19,7 +24,12 @@ public record JwtProperties(
 ) {
     public JwtProperties {
         if (secret == null || secret.isBlank()) {
-            secret = "f2d4c95ec095862af68ae607be05ae45556aa2ae2b87a9306185cac71295bae2";
+            // Never fall back to a value from the source code: anyone could sign tokens with it.
+            byte[] random = new byte[32];
+            new SecureRandom().nextBytes(random);
+            secret = HexFormat.of().formatHex(random);
+            LoggerFactory.getLogger(JwtProperties.class)
+                    .warn("JWT_SECRET is not set; using a random secret, so every restart signs users out");
         }
         if (issuer == null || issuer.isBlank()) {
             issuer = "uktc-pansion";
