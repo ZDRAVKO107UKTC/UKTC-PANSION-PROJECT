@@ -48,6 +48,11 @@ spring:
           timeout: ${MAIL_SMTP_TIMEOUT_MS:10000}
           writetimeout: ${MAIL_SMTP_TIMEOUT_MS:10000}
 
+  jackson:
+    deserialization:
+      # Jackson 3 rejects missing primitives by default; keep the API lenient as before
+      fail-on-null-for-primitives: false
+
   servlet:
     multipart:
       max-file-size: 8MB
