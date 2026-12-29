@@ -75,7 +75,7 @@ const Register = () => {
   const fieldOk = (field) => touched[field] && !errors[field];
 
   const fieldClass = (field) =>
-    `w-full px-4 py-3 border rounded-xl bg-white focus:outline-none focus:ring-2 transition text-sm ${
+    `w-full px-4 py-3 border rounded-xl bg-white focus:outline-hidden focus:ring-2 transition text-sm ${
       fieldError(field)
         ? "border-red-400 focus:ring-red-200 focus:border-red-400"
         : fieldOk(field)
@@ -296,7 +296,7 @@ const Register = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 bg-[#791c1c] text-white font-semibold rounded-xl hover:bg-[#6b1818] transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-sm mt-2"
+              className="w-full py-3.5 bg-[#791c1c] text-white font-semibold rounded-xl hover:bg-[#6b1818] transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-xs mt-2"
             >
               {loading ? "Регистриране..." : "Създай акаунт →"}
             </button>

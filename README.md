@@ -7,7 +7,7 @@ Dormitory (pansion) enrollment management system for a school: students check in
 calendar, and every action is mirrored to email and an audit log.
  
 - **Frontend:** React (Vercel)
-- **Backend:** Java 21 + Spring Boot 3.3 (Railway)
+- **Backend:** Java 25 + Spring Boot 4.2 (Railway)
 - **Database:** MySQL 8
 
 > The backend was migrated from a PHP monolith to a layered Spring Boot application. The HTTP API is

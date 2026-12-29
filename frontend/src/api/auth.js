@@ -1,10 +1,10 @@
 // API client for the Spring Boot backend (REST, /api/v1).
 // In development the SPA is served behind nginx which proxies /api -> backend:8080.
 // In production set REACT_APP_API_URL to the backend origin (e.g. https://api.example.com).
-const ORIGIN = (process.env.REACT_APP_API_URL || "").replace(/\/+$/, "");
+const ORIGIN = (import.meta.env.REACT_APP_API_URL || "").replace(/\/+$/, "");
 const API_BASE = `${ORIGIN}/api/v1`;
 
-export const SYSTEM_ADMIN_EMAIL = (process.env.REACT_APP_SYSTEM_ADMIN_EMAIL || "zdravko.h.anev@gmail.com")
+export const SYSTEM_ADMIN_EMAIL = (import.meta.env.REACT_APP_SYSTEM_ADMIN_EMAIL || "zdravko.h.anev@gmail.com")
   .trim()
   .toLowerCase();
 

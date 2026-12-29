@@ -46,7 +46,7 @@ const Account = () => {
   return (
     <div className="min-h-screen bg-slate-50">
       <div className="max-w-lg mx-auto px-4 py-8">
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
           <div className="bg-[#791c1c] h-32 relative">
             <div className="absolute inset-0 opacity-10 overflow-hidden">
               <div className="absolute -top-8 -right-8 w-40 h-40 rounded-full bg-white" />
@@ -111,7 +111,7 @@ const Account = () => {
 
 const InfoRow = ({ icon, label, value }) => (
   <div className="flex items-center gap-3 py-3 border-b border-slate-50 last:border-0">
-    <div className="w-9 h-9 rounded-xl bg-slate-100 flex items-center justify-center text-slate-400 flex-shrink-0">
+    <div className="w-9 h-9 rounded-xl bg-slate-100 flex items-center justify-center text-slate-400 shrink-0">
       {icon}
     </div>
     <div className="min-w-0">

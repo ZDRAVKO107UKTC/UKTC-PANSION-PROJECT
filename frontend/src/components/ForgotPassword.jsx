@@ -30,7 +30,7 @@ const ForgotPassword = () => {
 
   return (
     <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
-      <div className="w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+      <div className="w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-8">
         <div className="mb-6">
           <h1 className="text-2xl font-bold text-gray-900">Забравена парола</h1>
           <p className="text-sm text-slate-400 mt-1">
@@ -47,7 +47,7 @@ const ForgotPassword = () => {
               onChange={(event) => setEmail(event.target.value)}
               required
               placeholder="your@email.com"
-              className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#791c1c]/30 focus:border-[#791c1c] transition"
+              className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-white focus:outline-hidden focus:ring-2 focus:ring-[#791c1c]/30 focus:border-[#791c1c] transition"
             />
           </div>
 
@@ -66,7 +66,7 @@ const ForgotPassword = () => {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 bg-[#791c1c] text-white font-semibold rounded-xl hover:bg-[#6b1818] transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
+            className="w-full py-3.5 bg-[#791c1c] text-white font-semibold rounded-xl hover:bg-[#6b1818] transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-xs"
           >
             {loading ? "Изпращане..." : "Изпрати линк"}
           </button>

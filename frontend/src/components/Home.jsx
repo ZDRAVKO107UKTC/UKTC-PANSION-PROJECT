@@ -81,23 +81,23 @@ const HistoryItem = ({ entry }) => {
   return (
     <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between py-3 border-b border-slate-50 last:border-0">
       <div className="flex items-start gap-3 min-w-0">
-        <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 ${statusClass}`}>
+        <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ${statusClass}`}>
           {entry.approval_status === "pending" ? "..." : entry.status === "enrolled" ? "OK" : "X"}
         </div>
         <div className="min-w-0">
           <p className="text-sm font-medium text-slate-700">{statusLabel}</p>
           {entry.location && (
-            <p className="text-xs text-gray-400 flex items-center gap-1 mt-0.5 break-words">
+            <p className="text-xs text-gray-400 flex items-center gap-1 mt-0.5 wrap-break-word">
               <FaMapMarkerAlt size={9} /> {entry.location}
             </p>
           )}
           {entry.signature && (
             <div className="mt-0.5 flex items-center gap-1">
-              <FaPenNib size={9} className="text-gray-400 flex-shrink-0" />
+              <FaPenNib size={9} className="text-gray-400 shrink-0" />
               {entry.signature.startsWith("data:") ? (
-                <img src={entry.signature} alt="подпис" className="h-6 max-w-28 object-contain rounded" />
+                <img src={entry.signature} alt="подпис" className="h-6 max-w-28 object-contain rounded-sm" />
               ) : (
-                <span className="text-xs text-gray-400 italic break-words">{entry.signature}</span>
+                <span className="text-xs text-gray-400 italic wrap-break-word">{entry.signature}</span>
               )}
             </div>
           )}
@@ -107,12 +107,12 @@ const HistoryItem = ({ entry }) => {
                 Подпис на {entry.approved_by_role === "admin" ? "администратор" : "възпитател"}
                 {entry.approved_by_name ? `: ${entry.approved_by_name}` : ""}
               </p>
-              <img src={entry.review_signature} alt="подпис на служител" className="h-8 max-w-32 object-contain rounded" />
+              <img src={entry.review_signature} alt="подпис на служител" className="h-8 max-w-32 object-contain rounded-sm" />
             </div>
           )}
         </div>
       </div>
-      <span className="text-xs text-gray-400 sm:flex-shrink-0 pl-11 sm:pl-0">
+      <span className="text-xs text-gray-400 sm:shrink-0 pl-11 sm:pl-0">
         {formatDateTimeBg(entry.timestamp)}
       </span>
     </div>
@@ -238,14 +238,14 @@ const Home = () => {
     <div className="min-h-screen bg-slate-50">
       <div className="max-w-5xl mx-auto px-4 py-6 sm:py-8 space-y-5">
         <div>
-          <h1 className="text-xl font-bold text-gray-900 break-words">Здравей, {user?.full_name || "..."}</h1>
+          <h1 className="text-xl font-bold text-gray-900 wrap-break-word">Здравей, {user?.full_name || "..."}</h1>
           <p className="text-gray-400 text-sm">Актуализирай своето присъствие и следи календара</p>
         </div>
 
-        <div className="grid gap-5 xl:grid-cols-[1.1fr,0.9fr]">
+        <div className="grid gap-5 xl:grid-cols-[1.1fr_0.9fr]">
           <div className="space-y-5">
-            <div className={`rounded-2xl border p-4 sm:p-5 shadow-sm flex items-center gap-4 ${currentConfig.bg} ${currentConfig.border}`}>
-              <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center text-xl flex-shrink-0 ${currentConfig.iconBg}`}>
+            <div className={`rounded-2xl border p-4 sm:p-5 shadow-xs flex items-center gap-4 ${currentConfig.bg} ${currentConfig.border}`}>
+              <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center text-xl shrink-0 ${currentConfig.iconBg}`}>
                 {currentConfig.icon}
               </div>
               <div className="min-w-0">
@@ -257,7 +257,7 @@ const Home = () => {
               </div>
             </div>
 
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6">
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-6">
               <h2 className="text-base font-semibold text-gray-900 mb-4">Промяна на статус</h2>
 
               {hasPendingRequest && (
@@ -333,7 +333,7 @@ const Home = () => {
                       value={location}
                       onChange={(event) => setLocation(event.target.value)}
                       placeholder="Например: София, ж.к. Студентски град, бл. 12"
-                      className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#791c1c]/20 focus:border-[#791c1c] transition text-sm"
+                      className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-white focus:outline-hidden focus:ring-2 focus:ring-[#791c1c]/20 focus:border-[#791c1c] transition text-sm"
                     />
                     <datalist id="unenrollment-location-suggestions">
                       {locationSuggestions.map((option) => (
@@ -372,7 +372,7 @@ const Home = () => {
               <button
                 onClick={handleSubmit}
                 disabled={!canSubmit || submitting}
-                className="w-full py-3.5 bg-[#791c1c] text-white font-semibold rounded-xl hover:bg-[#6b1818] transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-sm"
+                className="w-full py-3.5 bg-[#791c1c] text-white font-semibold rounded-xl hover:bg-[#6b1818] transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-xs"
               >
                 {submitting ? "Изпращане..." : "Потвърди статус"}
               </button>
@@ -389,7 +389,7 @@ const Home = () => {
         </div>
 
         {history.length > 0 && (
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6">
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-6">
             <h2 className="text-base font-semibold text-gray-900 mb-4">Последна активност</h2>
             <div className="space-y-2">
               {history.map((entry, index) => (

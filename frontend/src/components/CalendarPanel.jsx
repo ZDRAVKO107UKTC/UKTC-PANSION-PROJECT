@@ -154,7 +154,7 @@ const CalendarPanel = ({
   );
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-5">
+    <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-6 space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2">
           <FaCalendarAlt className="text-[#791c1c]" size={16} />
@@ -219,8 +219,8 @@ const CalendarPanel = ({
                   <div className="space-y-2">
                     {dayEvents.map((event) => (
                       <div key={`${event.id}-${dayKey}`} className="rounded-xl bg-white/80 border border-white px-3 py-2">
-                        <div className="font-semibold text-sm text-slate-700 break-words">{event.title}</div>
-                        {event.description && <div className="text-xs text-slate-500 mt-1 break-words">{event.description}</div>}
+                        <div className="font-semibold text-sm text-slate-700 wrap-break-word">{event.title}</div>
+                        {event.description && <div className="text-xs text-slate-500 mt-1 wrap-break-word">{event.description}</div>}
                       </div>
                     ))}
                   </div>
@@ -232,7 +232,7 @@ const CalendarPanel = ({
       </div>
 
       <div className="hidden sm:block -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-        <div className="min-w-[42rem]">
+        <div className="min-w-2xl">
           <div className="grid grid-cols-7 gap-2 text-center text-xs font-semibold text-slate-400 uppercase tracking-wide">
             {dayNames.map((dayName) => (
               <div key={dayName}>{dayName}</div>
@@ -320,12 +320,12 @@ const CalendarPanel = ({
               <div key={event.id} className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div className="min-w-0">
-                    <div className="font-semibold text-gray-800 break-words">{event.title}</div>
+                    <div className="font-semibold text-gray-800 wrap-break-word">{event.title}</div>
                     <div className="text-xs text-slate-400 mt-1">
                       {parseDateKey(event.event_date).toLocaleDateString("bg-BG")}
                       {event.end_date && ` - ${parseDateKey(event.end_date).toLocaleDateString("bg-BG")}`}
                     </div>
-                    {event.description && <p className="text-sm text-slate-500 mt-1 break-words">{event.description}</p>}
+                    {event.description && <p className="text-sm text-slate-500 mt-1 wrap-break-word">{event.description}</p>}
                   </div>
                   {canManageEvents && (
                     <div className="grid grid-cols-2 gap-2 w-full sm:w-auto sm:flex sm:items-center">
@@ -412,28 +412,28 @@ const CalendarEventForm = ({ mode, event, onSubmit, onCancel, createState }) => 
           placeholder="Заглавие на събитието"
           value={form.title}
           onChange={(event) => setForm((prev) => ({ ...prev, title: event.target.value }))}
-          className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#791c1c]/20 focus:border-[#791c1c] text-sm"
+          className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-[#791c1c]/20 focus:border-[#791c1c] text-sm"
           required
         />
         <input
           type="date"
           value={form.eventDate}
           onChange={(event) => setForm((prev) => ({ ...prev, eventDate: event.target.value }))}
-          className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#791c1c]/20 focus:border-[#791c1c] text-sm"
+          className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-[#791c1c]/20 focus:border-[#791c1c] text-sm"
           required
         />
         <input
           type="date"
           value={form.endDate}
           onChange={(event) => setForm((prev) => ({ ...prev, endDate: event.target.value }))}
-          className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#791c1c]/20 focus:border-[#791c1c] text-sm"
+          className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-[#791c1c]/20 focus:border-[#791c1c] text-sm"
         />
         <input
           type="text"
           placeholder="Кратко описание"
           value={form.description}
           onChange={(event) => setForm((prev) => ({ ...prev, description: event.target.value }))}
-          className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#791c1c]/20 focus:border-[#791c1c] text-sm"
+          className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-[#791c1c]/20 focus:border-[#791c1c] text-sm"
         />
         <button
           type="submit"

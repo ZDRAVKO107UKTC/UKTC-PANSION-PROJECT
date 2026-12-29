@@ -48,6 +48,11 @@ spring:
           timeout: ${MAIL_SMTP_TIMEOUT_MS:10000}
           writetimeout: ${MAIL_SMTP_TIMEOUT_MS:10000}
 
+  jackson:
+    deserialization:
+      # Jackson 3 rejects missing primitives by default; keep the API lenient as before
+      fail-on-null-for-primitives: false
+
   servlet:
     multipart:
       max-file-size: 8MB
@@ -67,7 +72,7 @@ app:
   frontend-base-url: ${FRONTEND_BASE_URL:http://localhost:8080}
   timezone: ${APP_TIMEZONE:Europe/Sofia}
   jwt:
-    secret: ${JWT_SECRET:f2d4c95ec095862af68ae607be05ae45556aa2ae2b87a9306185cac71295bae2}
+    secret: ${JWT_SECRET:}
     issuer: ${JWT_ISSUER:uktc-pansion}
     access-token-seconds: ${JWT_ACCESS_TTL_SECONDS:14400}
     refresh-token-seconds: ${JWT_REFRESH_TTL_SECONDS:1209600}

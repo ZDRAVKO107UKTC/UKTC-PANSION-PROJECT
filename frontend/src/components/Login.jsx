@@ -73,7 +73,7 @@ const Login = () => {
                 onChange={(event) => setEmail(event.target.value)}
                 required
                 placeholder="your@email.com"
-                className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#791c1c]/30 focus:border-[#791c1c] transition"
+                className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-white focus:outline-hidden focus:ring-2 focus:ring-[#791c1c]/30 focus:border-[#791c1c] transition"
               />
             </div>
 
@@ -86,7 +86,7 @@ const Login = () => {
                   onChange={(event) => setPassword(event.target.value)}
                   required
                   placeholder="••••••••"
-                  className="w-full px-4 py-3 pr-11 border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#791c1c]/30 focus:border-[#791c1c] transition"
+                  className="w-full px-4 py-3 pr-11 border border-slate-200 rounded-xl bg-white focus:outline-hidden focus:ring-2 focus:ring-[#791c1c]/30 focus:border-[#791c1c] transition"
                 />
                 <button
                   type="button"
@@ -114,7 +114,7 @@ const Login = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 bg-[#791c1c] text-white font-semibold rounded-xl hover:bg-[#6b1818] active:scale-[0.99] transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
+              className="w-full py-3.5 bg-[#791c1c] text-white font-semibold rounded-xl hover:bg-[#6b1818] active:scale-[0.99] transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-xs"
             >
               {loading ? "Влизане..." : "Вход в системата"}
             </button>

@@ -128,7 +128,7 @@ const StatCard = ({ value, label, tone = "slate" }) => {
       : "bg-white border-slate-200 text-slate-700";
 
   return (
-    <div className={`rounded-2xl border p-4 shadow-sm ${toneClass}`}>
+    <div className={`rounded-2xl border p-4 shadow-xs ${toneClass}`}>
       <div className="text-2xl font-bold">{value}</div>
       <div className="text-sm opacity-80 mt-1">{label}</div>
     </div>
@@ -570,7 +570,7 @@ const AdminHome = () => {
             type="button"
             onClick={handleRefresh}
             disabled={refreshing}
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-600 shadow-sm hover:bg-slate-50 disabled:opacity-60"
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-600 shadow-xs hover:bg-slate-50 disabled:opacity-60"
           >
             <FaSyncAlt size={12} className={refreshing ? "animate-spin" : ""} />
             {lastUpdated ? `Обновено в ${formatTimeBg(lastUpdated)}` : "Обнови"}
@@ -585,7 +585,7 @@ const AdminHome = () => {
         </div>
 
         {occupancy && (
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
             <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
               <h2 className="text-lg font-semibold text-slate-900">Текуща заетост</h2>
               <span className="text-sm text-slate-500">
@@ -646,7 +646,7 @@ const AdminHome = () => {
           createState={eventState}
         />
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+        <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6">
           <div className="flex items-center gap-2 mb-4">
             <FaClock className="text-amber-600" />
             <h2 className="text-lg font-semibold text-slate-900">Заявки за отписване</h2>
@@ -671,7 +671,7 @@ const AdminHome = () => {
                   type="checkbox"
                   checked={allPendingSelected}
                   onChange={toggleSelectAll}
-                  className="h-4 w-4 rounded border-slate-300 text-[#791c1c] focus:ring-[#791c1c]/30"
+                  className="h-4 w-4 rounded-sm border-slate-300 text-[#791c1c] focus:ring-[#791c1c]/30"
                 />
                 Избери всички ({selectedRequestIds.length}/{pendingRequests.length})
               </label>
@@ -723,7 +723,7 @@ const AdminHome = () => {
                           type="checkbox"
                           checked={selectedRequestIds.includes(request.id)}
                           onChange={() => toggleRequestSelection(request.id)}
-                          className="h-4 w-4 rounded border-slate-300 text-[#791c1c] focus:ring-[#791c1c]/30"
+                          className="h-4 w-4 rounded-sm border-slate-300 text-[#791c1c] focus:ring-[#791c1c]/30"
                           aria-label={`Избери заявката на ${request.full_name}`}
                         />
                         <span className="text-base font-semibold text-slate-900">{request.full_name}</span>
@@ -745,7 +745,7 @@ const AdminHome = () => {
                           <FaPenNib size={11} />
                           Подпис на ученика
                         </div>
-                        <img src={request.signature} alt="подпис на ученика" className="h-14 max-w-44 object-contain rounded" />
+                        <img src={request.signature} alt="подпис на ученика" className="h-14 max-w-44 object-contain rounded-sm" />
                       </div>
                     )}
                   </div>
@@ -784,7 +784,7 @@ const AdminHome = () => {
           )}
         </section>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+        <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-4">
             <div className="flex items-center gap-2">
               <FaUsers className="text-slate-600" />
@@ -801,7 +801,7 @@ const AdminHome = () => {
                 value={rosterSearch}
                 onChange={(event) => setRosterSearch(event.target.value)}
                 placeholder="Търси ученик по име или имейл"
-                className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm focus:border-[#791c1c] focus:outline-none focus:ring-2 focus:ring-[#791c1c]/20"
+                className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm focus:border-[#791c1c] focus:outline-hidden focus:ring-2 focus:ring-[#791c1c]/20"
               />
             </div>
           </div>
@@ -855,7 +855,7 @@ const AdminHome = () => {
           )}
         </section>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+        <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-4">
             <div className="flex items-center gap-2">
               <FaUsers className="text-slate-600" />
@@ -868,13 +868,13 @@ const AdminHome = () => {
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
                   placeholder="Търси по име или имейл"
-                  className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm focus:border-[#791c1c] focus:outline-none focus:ring-2 focus:ring-[#791c1c]/20"
+                  className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm focus:border-[#791c1c] focus:outline-hidden focus:ring-2 focus:ring-[#791c1c]/20"
                 />
               </div>
               <select
                 value={statusFilter}
                 onChange={(event) => setStatusFilter(event.target.value)}
-                className="w-full rounded-xl border border-slate-200 bg-white py-2.5 px-3 text-sm text-slate-600 focus:border-[#791c1c] focus:outline-none focus:ring-2 focus:ring-[#791c1c]/20 sm:w-auto"
+                className="w-full rounded-xl border border-slate-200 bg-white py-2.5 px-3 text-sm text-slate-600 focus:border-[#791c1c] focus:outline-hidden focus:ring-2 focus:ring-[#791c1c]/20 sm:w-auto"
               >
                 <option value="all">Всички статуси</option>
                 <option value="enrolled">Записани</option>
@@ -885,7 +885,7 @@ const AdminHome = () => {
               <select
                 value={dormFilter}
                 onChange={(event) => setDormFilter(event.target.value)}
-                className="w-full rounded-xl border border-slate-200 bg-white py-2.5 px-3 text-sm text-slate-600 focus:border-[#791c1c] focus:outline-none focus:ring-2 focus:ring-[#791c1c]/20 sm:w-auto"
+                className="w-full rounded-xl border border-slate-200 bg-white py-2.5 px-3 text-sm text-slate-600 focus:border-[#791c1c] focus:outline-hidden focus:ring-2 focus:ring-[#791c1c]/20 sm:w-auto"
               >
                 <option value="all">Всички общежития</option>
                 <option value="1">Общежитие 1</option>
@@ -895,7 +895,7 @@ const AdminHome = () => {
                 type="button"
                 onClick={handleExportCsv}
                 disabled={filteredRecords.length === 0}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-600 shadow-sm hover:bg-slate-50 disabled:opacity-60"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-600 shadow-xs hover:bg-slate-50 disabled:opacity-60"
               >
                 <FaDownload size={12} />
                 Изтегли CSV
@@ -937,8 +937,8 @@ const AdminHome = () => {
         </section>
 
         {isAdmin && (
-          <section className="grid gap-6 xl:grid-cols-[1.05fr,0.95fr]">
-            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+          <section className="grid gap-6 xl:grid-cols-[1.05fr_0.95fr]">
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-4">
                 <h2 className="text-lg font-semibold text-slate-900">Управление на потребители</h2>
                 <div className="relative w-full sm:w-72">
@@ -947,7 +947,7 @@ const AdminHome = () => {
                     value={userSearch}
                     onChange={(event) => setUserSearch(event.target.value)}
                     placeholder="Търси потребител"
-                    className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm focus:border-[#791c1c] focus:outline-none focus:ring-2 focus:ring-[#791c1c]/20"
+                    className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm focus:border-[#791c1c] focus:outline-hidden focus:ring-2 focus:ring-[#791c1c]/20"
                   />
                 </div>
               </div>
@@ -969,26 +969,26 @@ const AdminHome = () => {
                   value={newUserForm.name}
                   onChange={(event) => setNewUserForm((prev) => ({ ...prev, name: event.target.value }))}
                   placeholder="Име и фамилия"
-                  className="rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-[#791c1c] focus:outline-none focus:ring-2 focus:ring-[#791c1c]/20"
+                  className="rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-[#791c1c] focus:outline-hidden focus:ring-2 focus:ring-[#791c1c]/20"
                 />
                 <input
                   type="email"
                   value={newUserForm.email}
                   onChange={(event) => setNewUserForm((prev) => ({ ...prev, email: event.target.value }))}
                   placeholder="email@example.com"
-                  className="rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-[#791c1c] focus:outline-none focus:ring-2 focus:ring-[#791c1c]/20"
+                  className="rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-[#791c1c] focus:outline-hidden focus:ring-2 focus:ring-[#791c1c]/20"
                 />
                 <input
                   type="password"
                   value={newUserForm.password}
                   onChange={(event) => setNewUserForm((prev) => ({ ...prev, password: event.target.value }))}
                   placeholder="Временна парола"
-                  className="rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-[#791c1c] focus:outline-none focus:ring-2 focus:ring-[#791c1c]/20"
+                  className="rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-[#791c1c] focus:outline-hidden focus:ring-2 focus:ring-[#791c1c]/20"
                 />
                 <select
                   value={newUserForm.role}
                   onChange={(event) => setNewUserForm((prev) => ({ ...prev, role: event.target.value }))}
-                  className="rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-[#791c1c] focus:outline-none focus:ring-2 focus:ring-[#791c1c]/20"
+                  className="rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-[#791c1c] focus:outline-hidden focus:ring-2 focus:ring-[#791c1c]/20"
                 >
                   <option value="student">Ученик</option>
                   <option value="counselor">Възпитател</option>
@@ -997,7 +997,7 @@ const AdminHome = () => {
                 <select
                   value={newUserForm.dormitory}
                   onChange={(event) => setNewUserForm((prev) => ({ ...prev, dormitory: event.target.value }))}
-                  className="rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-[#791c1c] focus:outline-none focus:ring-2 focus:ring-[#791c1c]/20"
+                  className="rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-[#791c1c] focus:outline-hidden focus:ring-2 focus:ring-[#791c1c]/20"
                 >
                   <option value="1">Общежитие 1</option>
                   <option value="2">Общежитие 2</option>
@@ -1023,18 +1023,18 @@ const AdminHome = () => {
                           <input
                             value={editingUserForm.name}
                             onChange={(event) => setEditingUserForm((prev) => ({ ...prev, name: event.target.value }))}
-                            className="rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-[#791c1c] focus:outline-none focus:ring-2 focus:ring-[#791c1c]/20"
+                            className="rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-[#791c1c] focus:outline-hidden focus:ring-2 focus:ring-[#791c1c]/20"
                           />
                           <input
                             type="email"
                             value={editingUserForm.email}
                             onChange={(event) => setEditingUserForm((prev) => ({ ...prev, email: event.target.value }))}
-                            className="rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-[#791c1c] focus:outline-none focus:ring-2 focus:ring-[#791c1c]/20"
+                            className="rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-[#791c1c] focus:outline-hidden focus:ring-2 focus:ring-[#791c1c]/20"
                           />
                           <select
                             value={editingUserForm.role}
                             onChange={(event) => setEditingUserForm((prev) => ({ ...prev, role: event.target.value }))}
-                            className="rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-[#791c1c] focus:outline-none focus:ring-2 focus:ring-[#791c1c]/20"
+                            className="rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-[#791c1c] focus:outline-hidden focus:ring-2 focus:ring-[#791c1c]/20"
                           >
                             <option value="student">Ученик</option>
                             <option value="counselor">Възпитател</option>
@@ -1043,7 +1043,7 @@ const AdminHome = () => {
                           <select
                             value={editingUserForm.dormitory}
                             onChange={(event) => setEditingUserForm((prev) => ({ ...prev, dormitory: event.target.value }))}
-                            className="rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-[#791c1c] focus:outline-none focus:ring-2 focus:ring-[#791c1c]/20"
+                            className="rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-[#791c1c] focus:outline-hidden focus:ring-2 focus:ring-[#791c1c]/20"
                           >
                             <option value="1">Общежитие 1</option>
                             <option value="2">Общежитие 2</option>
@@ -1102,7 +1102,7 @@ const AdminHome = () => {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6">
               <div className="flex items-center justify-between gap-3 mb-4">
                 <div className="flex items-center gap-2">
                   <FaEnvelope className="text-slate-600" />
@@ -1144,8 +1144,8 @@ const AdminHome = () => {
                     <div key={notification.id} className="rounded-xl border border-slate-200 p-4">
                       <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
                         <div>
-                          <div className="font-semibold text-slate-900 break-words">{notification.subject}</div>
-                          <div className="text-sm text-slate-500 break-words">{notification.recipient_email}</div>
+                          <div className="font-semibold text-slate-900 wrap-break-word">{notification.subject}</div>
+                          <div className="text-sm text-slate-500 wrap-break-word">{notification.recipient_email}</div>
                           <div className="text-xs text-slate-400 mt-1">
                             {notification.event_type} • {formatDateTimeBg(notification.created_at)}
                           </div>

@@ -91,7 +91,7 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="py-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <Link to="/" className="flex items-center gap-3 min-w-0 group">
-            <div className="w-9 h-9 rounded-full bg-white flex items-center justify-center shadow-sm group-hover:bg-red-50 transition-colors flex-shrink-0">
+            <div className="w-9 h-9 rounded-full bg-white flex items-center justify-center shadow-xs group-hover:bg-red-50 transition-colors shrink-0">
               <span className="text-[#791c1c] font-black text-lg leading-none select-none">У</span>
             </div>
             <div className="min-w-0">
@@ -158,11 +158,11 @@ const Navbar = () => {
                             className="flex gap-3 px-4 py-3 border-b border-slate-50 last:border-b-0"
                           >
                             <span
-                              className={`mt-1.5 h-2 w-2 flex-shrink-0 rounded-full ${severityDot(item.severity)}`}
+                              className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${severityDot(item.severity)}`}
                             />
                             <div className="min-w-0">
                               <div className="text-sm font-medium text-slate-800">{item.title}</div>
-                              <div className="text-xs text-slate-500 break-words">{item.message}</div>
+                              <div className="text-xs text-slate-500 wrap-break-word">{item.message}</div>
                               <div className="mt-0.5 text-[11px] text-slate-400">
                                 {formatDateTimeBg(item.created_at, { month: "short" })}
                               </div>
